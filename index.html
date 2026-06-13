@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+<title>資産OS Pro+</title>
+
+<link rel="manifest" href="manifest.json">
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+<style>
+body{
+margin:0;
+font-family:-apple-system;
+background:#0b0c10;
+color:#fff;
+}
+
+header{
+padding:14px;
+text-align:center;
+background:#111;
+font-weight:700;
+}
+
+nav{
+display:flex;
+background:#16171b;
+flex-wrap:wrap;
+}
+
+nav button{
+flex:1;
+padding:10px;
+border:none;
+background:none;
+color:#aaa;
+}
+
+nav button.active{
+color:#0a84ff;
+border-bottom:2px solid #0a84ff;
+}
+
+.page{display:none;padding:10px}
+.page.active{display:block}
+
+/* ===== cards ===== */
+.card{
+background:#1c1f26;
+padding:14px;
+margin:10px 0;
+border-radius:14px;
+box-shadow:0 6px 18px rgba(0,0,0,0.35);
+}
+
+.assets{
+background:linear-gradient(135deg,#1f3b2c,#1b1e25);
+}
+
+.liabilities{
+background:linear-gradient(135deg,#3b1f1f,#1b1e25);
+}
+
+.kpi{
+font-size:30px;
+font-weight:700;
+text-align:center;
+}
+
+input{
+width:100%;
+padding:8px;
+margin:5px 0;
+border:none;
+border-radius:8px;
+background:#222;
+color:#fff;
+}
+
+button{
+padding:10px;
+border:none;
+border-radius:10px;
+background:#0a84ff;
+color:#fff;
+width:100%;
+margin-top:8px;
+}
+
+.row{
+display:flex;
+justify-content:space-between;
+padding:4px 0;
+}
+</style>
+</head>
+
+<body>
+
+<header>資産OS Pro+</header>
+
+<nav>
+<button onclick="tab(0)">ダッシュボード</button>
+<button onclick="tab(1)">入力</button>
+<button onclick="tab(2)">分析</button>
+<button onclick="tab(3)">BS</button>
+<button onclick="tab(4)">履歴</button>
+</nav>
+
+<!-- DASHBOARD -->
+<div class="page active">
+<div class="card">
+<h3>純資産</h3>
+<div id="net" class="kpi"></div>
+</div>
+
+<div class="card">
+<canvas id="chart"></canvas>
+</div>
+</div>
+
+<!-- INPUT -->
+<div class="page">
+
+<div class="card">
+<h3>資産</h3>
+現金<input id="cash">
+預金<input id="bank">
+株式<input id="stock">
+NISA<input id="nisa">
+土地<input id="land">
+建物<input id="building">
+自動車<input id="carAsset">
+</div>
+
+<div class="card">
+<h3>負債</h3>
+住宅ローン<input id="loan">
+カード<input id="credit">
+その他<input id="other">
+Mローン<input id="mloan">
+M債権<input id="mbond">
+Y債権<input id="ybond">
+</div>
+
+<div class="card">
+<h3>取引入力</h3>
+日付<input type="date" id="date">
+タイプ
+<select id="type">
+<option value="income">収入</option>
+<option value="expense">支出</option>
+</select>
+
+カテゴリ<input id="category">
+金額<input id="amount">
+
+<button onclick="addRecord()">追加</button>
+</div>
+
+</div>
+
+<!-- ANALYSIS -->
+<div class="page">
+<div class="card" id="analysis"></div>
+</div>
+
+<!-- BS -->
+<div class="page">
+<div class="card assets">
+<h3>資産</h3>
+<div id="assets"></div>
+</div>
+
+<div class="card liabilities">
+<h3>負債</h3>
+<div id="liab"></div>
+</div>
+
+<div class="card">
+<h3>純資産</h3>
+<div id="netBS" class="kpi"></div>
+<div id="risk"></div>
+</div>
+</div>
+
+<!-- HISTORY -->
+<div class="page">
+<div class="card" id="history"></div>
+</div>
+
+<script src="app.js"></script>
+
+</body>
+</html>
